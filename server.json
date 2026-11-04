@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.notambriefing/notambriefing",
+  "title": "EasyVFR Flight Briefing – NOTAMbriefing.com (Preview)",
+  "description": "VFR briefing: airspaces, NOTAMs, aerodromes in 40+ European and surrounding countries, and growing",
+  "version": "1.0.0",
+  "websiteUrl": "https://notambriefing.com/docs/ai-assistants",
+  "repository": {
+    "url": "https://github.com/PocketFMSOrganisation/notambriefing-plugins",
+    "source": "github"
+  },
+  "icons": [
+    { "src": "https://notambriefing.com/brand/assistant/notambriefing.svg", "mimeType": "image/svg+xml", "sizes": ["any"], "theme": "light" },
+    { "src": "https://notambriefing.com/brand/assistant/notambriefing-512.png", "mimeType": "image/png", "sizes": ["512x512"], "theme": "light" },
+    { "src": "https://notambriefing.com/brand/assistant/notambriefing-dark-512.png", "mimeType": "image/png", "sizes": ["512x512"], "theme": "dark" }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.notambriefing.com/mcp"
+    }
+  ]
+}

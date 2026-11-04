@@ -1,0 +1,11 @@
+{
+  "name": "notambriefing",
+  "version": "1.0.0",
+  "description": "VFR flight briefing with NOTAMbriefing.com (Preview): airspaces, NOTAMs and aerodromes for a route or area in 40+ European and surrounding countries, with links to the map.",
+  "mcpServers": {
+    "notambriefing": {
+      "httpUrl": "https://mcp.notambriefing.com/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
