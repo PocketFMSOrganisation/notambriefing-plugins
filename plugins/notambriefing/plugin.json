@@ -97,7 +97,7 @@
             }
           ]
         },
-        "demo_recording_url": "PLACEHOLDER: walkthrough video URL (video-outline.md)",
+        "demo_recording_url": "https://notambriefing.com/media/developers/notambriefing-assistant-walkthrough-v1.mp4",
         "commerce": false,
         "commerce_description": "The plugin sells nothing and processes no payments. Users sign in to their existing EasyVFR account."
       },
