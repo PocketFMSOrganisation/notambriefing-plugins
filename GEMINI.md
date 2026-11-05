@@ -12,12 +12,14 @@ Work out from the question:
 
 - A route: `get_route_flight_briefing`.
 - A place or area: `get_local_flight_briefing`.
-- "Is X active?": `check_airspace_activity`.
-- Full text or details of items you already found: `get_airspace_notam_details`, with all ids in one call.
+- "Is X active?": `check_airspace_activity`, with the ids from a search or an earlier answer, or with an area.
+- Full text or details of items you already found: `get_airspace_notam_details`.
 - A name or code to look up: `search_airspaces_notams_airports`.
 - "How current is this?": `get_data_freshness`.
 
-Make one call that covers the whole area or route, not many small ones. The user has a per-minute and per-day budget.
+To name records in `check_airspace_activity` or `get_airspace_notam_details`, pass each airspace's `_id` in `airspaceIds` and each NOTAM's `_id` in `notamIds`, by its `easyvfr.kind`. Put up to 25 ids together in one call, and call again for the rest.
+
+Make one call that covers the whole area or route, not many small ones. The user has a per-minute budget.
 
 ## 3. Licence first
 
