@@ -56,7 +56,7 @@
               "description": "Brief an area around an aerodrome",
               "prompt": "What's going on in the air around Lelystad (EHLE) today?",
               "tools_triggered": "get_local_flight_briefing",
-              "expected_behavior": "States the Live scope, then lists the airspaces and NOTAMs around EHLE valid today with activation status. Each name links to its NOTAMbriefing.com map page. Times are in UTC or converted with the time zone named. Credits NOTAMbriefing.com."
+              "expected_behavior": "States the Live scope, then lists the airspaces and NOTAMs around EHLE valid today with activation status. Links to the NOTAMbriefing.com briefing, and to map pages where it names single items. Times are in UTC or converted with the time zone named. Credits NOTAMbriefing.com."
             },
             {
               "description": "Brief a route for a time window",
