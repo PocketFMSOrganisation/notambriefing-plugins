@@ -12,7 +12,7 @@ Plugins that bring NOTAMbriefing.com into your AI assistant. This repository hol
 - **Claude Code:** `/plugin marketplace add PocketFMSOrganisation/notambriefing-plugins`, then `/plugin install notambriefing@notambriefing`.
 - **Gemini CLI:** `gemini extensions install https://github.com/PocketFMSOrganisation/notambriefing-plugins`.
 
-The first time the assistant uses NOTAMbriefing, it opens the EasyVFR sign-in. Sign in with your EasyVFR account and approve the assistant. The connector only reads data. [Preview](https://docs.dynam.easyvfr.stream/public#preview): it works and you can build on it. We're still adding features, and details may change.
+The first time the assistant uses NOTAMbriefing, it opens the EasyVFR sign-in. Sign in with your EasyVFR account and approve the assistant. The connector reads data; the only thing it can create is an API app on your account, for developers, after you confirm. [Preview](https://docs.dynam.easyvfr.stream/public#preview): it works and you can build on it. We're still adding features, and details may change.
 
 ## What you see
 

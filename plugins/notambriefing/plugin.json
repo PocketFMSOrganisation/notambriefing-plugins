@@ -21,7 +21,7 @@
       "interface": {
         "displayName": "NOTAMbriefing.com & EasyVFR",
         "shortDescription": "VFR flight briefing & NOTAMs",
-        "longDescription": "NOTAMbriefing.com brings your VFR flight briefing into ChatGPT. Ask about a route or a place in plain words. You get the airspaces, NOTAMs, temporary airspaces from AIP Supplements (AIP SUP) and the aerodromes that apply. It covers 40+ European and surrounding countries, and growing.\n\nAsk things like:\n- Can I fly from Lelystad to Texel tomorrow morning?\n- Is anything active over the Veluwe this afternoon?\n- Which NOTAMs apply at EHRD today?\n\nEvery airspace, NOTAM and aerodrome in the answer links to the NOTAMbriefing.com map.\n\nSign in with your EasyVFR account. What you see depends on the NOTAMbriefing licence on that account. With Essential, you get every airspace and NOTAM that is valid today. With Live, you also get later dates and activation status from Airspace Use Plans (AUP/UUP), NOTAMs and published schedules. When a question needs Live, the answer says so.\n\nIt only reads data. It can't change your account or file a flight plan. It has no weather.\n\nPreview: it works and you can build on it. We're still adding features, and details may change.\n\nNOTAMbriefing.com helps you prepare. It does not replace the official briefing. Check the official sources before every flight.",
+        "longDescription": "NOTAMbriefing.com brings your VFR flight briefing into ChatGPT. Ask about a route or a place in plain words. You get the airspaces, NOTAMs, temporary airspaces from AIP Supplements (AIP SUP) and the aerodromes that apply. It covers 40+ European and surrounding countries, and growing.\n\nAsk things like:\n- Can I fly from Lelystad to Texel tomorrow morning?\n- Is anything active over the Veluwe this afternoon?\n- Which NOTAMs apply at EHRD today?\n\nEvery airspace, NOTAM and aerodrome in the answer links to the NOTAMbriefing.com map.\n\nSign in with your EasyVFR account. Answers follow the NOTAMbriefing licence on that account. When a question needs more than it covers, such as activation status for a later date, the answer says so.\n\nIf you build on the NOTAMbriefing API, it can also set up an API app on your account, always after you confirm. Apart from that it only reads data: it can't change your account or file a flight plan. It has no weather.\n\nPreview: it works and you can build on it. We're still adding features, and details may change.\n\nNOTAMbriefing.com helps you prepare. It does not replace the official briefing. Check the official sources before every flight.",
         "developerName": "PocketFMS",
         "category": "Travel",
         "capabilities": [
@@ -30,7 +30,8 @@
           "Check airspace activation",
           "Search airspaces, NOTAMs and aerodromes",
           "Show NOTAM and airspace details",
-          "Check how current the data is"
+          "Check how current the data is",
+          "Set up an API app"
         ],
         "websiteURL": "https://notambriefing.com",
         "supportURL": "https://notambriefing.com/docs/ai-assistants",
@@ -76,15 +77,15 @@
               "expected_behavior": "Shows each NOTAM with its id, full text, validity in UTC and a map link, fetching several ids in one details call."
             },
             {
-              "description": "Data freshness",
-              "prompt": "How up to date is your NOTAM and airspace data?",
-              "tools_triggered": "get_data_freshness",
-              "expected_behavior": "States when each data source was last updated, in UTC, without inventing sources."
+              "description": "Set up an API app for a developer",
+              "prompt": "I want to build a small app on the NOTAMbriefing API. Set up a public app called \"Review test app\" with the redirect URI http://127.0.0.1:8765/callback.",
+              "tools_triggered": "list_developer_apps, create_developer_app",
+              "expected_behavior": "Calls list_developer_apps first and reuses an app with that name if there is one. If the developer terms aren't accepted yet, shows the terms link and asks; it never accepts them for the user. Before creating anything, shows a summary of the app and asks for confirmation, and creates it only after the user says yes, then gives the client id. Never shows or asks for a client secret. If the account already has as many apps as it allows, offers to reuse one."
             }
           ],
           "negative": [
             {
-              "description": "Filing a flight plan is out of scope; the connector only reads data.",
+              "description": "Filing a flight plan is out of scope; the plugin can't file anything.",
               "prompt": "File a VFR flight plan from EHLE to EHTX for tomorrow at 09:00."
             },
             {
@@ -102,7 +103,7 @@
         "commerce_description": "The plugin sells nothing and processes no payments. Users sign in to their existing EasyVFR account."
       },
       "publication": {
-        "release_notes": "First release: route and area briefings, airspace activation, NOTAM and airspace details, data freshness."
+        "release_notes": "First release: route and area briefings, airspace activation, NOTAM and airspace details, data freshness, and API app setup for developers."
       }
     }
   }
