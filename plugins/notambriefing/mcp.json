@@ -6,7 +6,12 @@
       "url": "https://mcp.notambriefing.com/mcp",
       "extensions": {
         "com.openai": {
-          "auth": { "type": "oauth", "client": { "mode": "cimd" } }
+          "auth": {
+            "type": "oauth",
+            "client": { "mode": "cimd" },
+            "authorizationUrl": "https://mcp.notambriefing.com/authorize",
+            "tokenUrl": "https://mcp.notambriefing.com/token"
+          }
         }
       }
     }
