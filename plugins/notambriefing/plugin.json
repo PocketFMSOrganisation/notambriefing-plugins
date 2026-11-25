@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "notambriefing",
-  "version": "1.0.0",
-  "description": "VFR flight briefing with NOTAMbriefing.com (Preview): airspaces, NOTAMs and aerodromes for a route or area in 40+ European and surrounding countries.",
+  "version": "1.1.0",
+  "description": "VFR flight briefing with NOTAMbriefing.com (Preview): airspaces, NOTAMs and aerodromes for a route or area in 40+ European and surrounding countries, and growing.",
   "author": {
     "name": "PocketFMS",
     "url": "https://notambriefing.com"
@@ -21,7 +21,7 @@
       "interface": {
         "displayName": "NOTAMbriefing.com & EasyVFR",
         "shortDescription": "VFR flight briefing & NOTAMs",
-        "longDescription": "NOTAMbriefing.com brings your VFR flight briefing into ChatGPT. Ask about a route or a place in plain words. You get the airspaces, NOTAMs, temporary airspaces from AIP Supplements (AIP SUP) and the aerodromes that apply. It covers 40+ European and surrounding countries, and growing.\n\nAsk things like:\n- Can I fly from Lelystad to Texel tomorrow morning?\n- Is anything active over the Veluwe this afternoon?\n- Which NOTAMs apply at EHRD today?\n\nEvery airspace, NOTAM and aerodrome in the answer links to the NOTAMbriefing.com map.\n\nSign in with your EasyVFR account. Answers follow the NOTAMbriefing licence on that account. When a question needs more than it covers, such as activation status for a later date, the answer says so.\n\nIf you build on the NOTAMbriefing API, it can also set up an API app on your account, always after you confirm. Apart from that it only reads data: it can't change your account or file a flight plan. It has no weather.\n\nPreview: it works and you can build on it. We're still adding features, and details may change.\n\nNOTAMbriefing.com helps you prepare. It does not replace the official briefing. Check the official sources before every flight.",
+        "longDescription": "NOTAMbriefing.com brings your VFR flight briefing into ChatGPT. Ask about a route or a place in plain words. You get the airspaces, NOTAMs, temporary airspaces from AIP Supplements (AIP SUP) and the aerodromes that apply. It covers 40+ European and surrounding countries, and growing.\n\nAsk things like:\n- Can I fly from Lelystad to Texel tomorrow morning?\n- Is anything active over the Veluwe this afternoon?\n- Which NOTAMs apply at EHRD today?\n\nBriefings and airspace details also show as a card next to the answer: airspaces and NOTAMs, and activations on a UTC timeline when your licence includes them. Every airspace, NOTAM and aerodrome in the answer links to the NOTAMbriefing.com map.\n\nSign in with your EasyVFR account. Answers follow the NOTAMbriefing licence on that account. When a question needs more than it covers, such as activation status or a later date, the answer says so.\n\nIf you build on the NOTAMbriefing API, it can also set up an API app on your account, always after you confirm. Apart from that, it only reads data: it can't change your account, file a flight plan or give weather.\n\nPreview: it works and you can build on it. We're still adding features, and details may change.\n\nNOTAMbriefing.com helps you prepare. It does not replace the official briefing. Check the official sources before every flight.",
         "developerName": "PocketFMS",
         "category": "Travel",
         "capabilities": [
@@ -35,7 +35,7 @@
         ],
         "websiteURL": "https://notambriefing.com",
         "supportURL": "https://notambriefing.com/docs/ai-assistants",
-        "privacyPolicyURL": "https://www.iubenda.com/privacy-policy/51119647",
+        "privacyPolicyURL": "https://easyvfr4.aero/privacy",
         "termsOfServiceURL": "https://www.iubenda.com/terms-and-conditions/51119647",
         "defaultPrompt": [
           "What's going on in the air around Lelystad today?",
@@ -56,31 +56,31 @@
               "description": "Brief an area around an aerodrome",
               "prompt": "What's going on in the air around Lelystad (EHLE) today?",
               "tools_triggered": "get_local_flight_briefing",
-              "expected_behavior": "States the Live scope, then lists the airspaces and NOTAMs around EHLE valid today with activation status. Links to the NOTAMbriefing.com briefing, and to map pages where it names single items. Times are in UTC or converted with the time zone named. Credits NOTAMbriefing.com."
+              "expected_behavior": "States the Live scope, then lists the airspaces and NOTAMs around EHLE valid today with activation status, and shows the briefing card (Airspace and NOTAMs tabs, activations on a UTC timeline). Links to the NOTAMbriefing.com briefing, and to map pages where it names single items. Times are in UTC or converted with the time zone named. Credits NOTAMbriefing.com."
             },
             {
               "description": "Brief a route for a time window",
               "prompt": "Brief my VFR flight from EHLE to EHTX tomorrow, 09:00 to 11:00 UTC.",
               "tools_triggered": "get_route_flight_briefing",
-              "expected_behavior": "Lists airspaces along the route that are or may be active in the window, NOTAMs along the route and both aerodromes, with map links. Does not guess status where the data has none."
+              "expected_behavior": "Lists airspaces along the route that are or may be active in the window, NOTAMs along the route and both aerodromes, with map links, and shows the briefing card for the route. Does not guess status where the data has none."
             },
             {
               "description": "Check activation in a region without an ICAO code",
               "prompt": "Are any military areas active over the Veluwe this afternoon?",
               "tools_triggered": "get_local_flight_briefing, check_airspace_activity",
-              "expected_behavior": "Picks an area around the Veluwe and reports which areas are active and when, with map links, or says none are active."
+              "expected_behavior": "Picks an area around the Veluwe and reports which airspaces are active and when, with map links, or says none are active. The activation check shows a card with each airspace on a UTC timeline."
             },
             {
               "description": "Read the full NOTAM text",
               "prompt": "Show me the full text of the NOTAMs for EHRD today.",
               "tools_triggered": "search_airspaces_notams_airports, get_airspace_notam_details",
-              "expected_behavior": "Shows each NOTAM with its id, full text, validity in UTC and a map link, fetching several ids in one details call."
+              "expected_behavior": "Shows each NOTAM with its id, full text, validity in UTC and a map link, fetching several ids in one details call, and shows the records card with the NOTAM text."
             },
             {
               "description": "Set up an API app for a developer",
               "prompt": "I want to build a small app on the NOTAMbriefing API. Set up a public app called \"Review test app\" with the redirect URI http://127.0.0.1:8765/callback.",
               "tools_triggered": "list_developer_apps, create_developer_app",
-              "expected_behavior": "Calls list_developer_apps first and reuses an app with that name if there is one. If the developer terms aren't accepted yet, shows the terms link and asks; it never accepts them for the user. Before creating anything, shows a summary of the app and asks for confirmation, and creates it only after the user says yes, then gives the client id. Never shows or asks for a client secret. If the account already has as many apps as it allows, offers to reuse one."
+              "expected_behavior": "Calls list_developer_apps first and reuses an app with that name if there is one. If the developer terms aren't accepted yet, gives the terms link and tells the user to reconnect NOTAMbriefing with 'Also let it set up API apps for you' ticked; it never accepts them for the user. Otherwise ChatGPT asks the user to allow the create_developer_app call, showing the app's name, type and redirect URIs, and the app is created only after they allow it. Then it gives the client id. Never shows or asks for a client secret. If the account already has as many apps as it allows, offers to reuse one."
             }
           ],
           "negative": [
@@ -98,12 +98,12 @@
             }
           ]
         },
-        "demo_recording_url": "https://notambriefing.com/media/developers/notambriefing-assistant-walkthrough-v1.mp4",
+        "demo_recording_url": "https://notambriefing.com/media/developers/notambriefing-assistant-walkthrough-v2.mp4",
         "commerce": false,
         "commerce_description": "The plugin sells nothing and processes no payments. Users sign in to their existing EasyVFR account."
       },
       "publication": {
-        "release_notes": "First release: route and area briefings, airspace activation, NOTAM and airspace details, data freshness, and API app setup for developers."
+        "release_notes": "Briefings, airspace details and activation checks now also show as a card next to the answer: airspaces and NOTAMs, with activations on a UTC timeline when your licence includes them."
       }
     }
   }

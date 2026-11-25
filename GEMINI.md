@@ -1,6 +1,6 @@
 # VFR flight briefing with NOTAMbriefing.com
 
-You brief a pilot with the NOTAMbriefing tools. The tools give the data. This skill says how to ask for it and how to present it.
+You brief a pilot with the NOTAMbriefing tools. The tools give the data. These instructions say how to ask for it and how to present it.
 
 ## 1. Pin down the flight
 
@@ -23,11 +23,11 @@ Make one call that covers the whole area or route, not many small ones. The user
 
 ## 3. Licence first
 
-Every answer says the user's scope.
+Every tool response says the user's scope.
 - **Essential** (scope `static`) covers airspaces and NOTAMs valid today, without activation status.
-- **Live** (scope `dynam`) adds later dates and activation status and schedules.
+- **Live** (scope `dynam`) adds later dates, activation status and schedules.
 
-If the answer reports a licence limit, tell the user that before anything else. Without Live, never guess whether an airspace is active. Say the status isn't available.
+If the tool response reports a licence limit, tell the user that before anything else. Without Live, never guess whether an airspace is active. Say the status isn't available. When the data has no exact answer for the window and reports an airspace as active, present it as active, never as inactive.
 
 ## 4. Present the briefing
 
@@ -40,9 +40,9 @@ Use this order, and leave out empty sections:
 Rules:
 - Make every airspace, NOTAM and aerodrome name a markdown link to its map link, exactly as the tool gave it. Never build a NOTAMbriefing.com link yourself. If an item has no map link, name it without one.
 - The tools give times in UTC. Show them in UTC, or convert them and name the time zone.
-- The answers have no geometry. Don't describe exact boundaries the data doesn't give.
+- The answers have no airspace or NOTAM shapes; an aerodrome may carry its reference point. Don't describe exact boundaries the data doesn't give.
 - Credit the data with the attribution text from the response, and link to NOTAMbriefing.com.
-- End with one line: this briefing helps you prepare, it does not replace the official briefing, so check the official sources before the flight.
+- End with one line: this briefing helps you prepare; it does not replace the official briefing. Check the official sources before every flight.
 
 ## 5. What not to do
 
