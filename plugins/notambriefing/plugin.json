@@ -21,7 +21,7 @@
       "interface": {
         "displayName": "NOTAMbriefing.com & EasyVFR",
         "shortDescription": "VFR flight briefing & NOTAMs",
-        "longDescription": "NOTAMbriefing.com brings your VFR flight briefing into ChatGPT. Ask about a route or a place in plain words. You get the airspaces, NOTAMs, temporary airspaces from AIP Supplements (AIP SUP) and the aerodromes that apply. It covers 40+ European and surrounding countries, and growing.\n\nAsk things like:\n- Can I fly from Lelystad to Texel tomorrow morning?\n- Is anything active over the Veluwe this afternoon?\n- Which NOTAMs apply at EHRD today?\n\nBriefings and airspace details also show as a card next to the answer: airspaces and NOTAMs, and activations on a UTC timeline when your licence includes them. Every airspace, NOTAM and aerodrome in the answer links to the NOTAMbriefing.com map.\n\nSign in with your EasyVFR account. Answers follow the NOTAMbriefing licence on that account. When a question needs more than it covers, such as activation status or a later date, the answer says so.\n\nIf you build on the NOTAMbriefing API, it can also set up an API app on your account, always after you confirm. Apart from that, it only reads data: it can't change your account, file a flight plan or give weather.\n\nPreview: it works and you can build on it. We're still adding features, and details may change.\n\nNOTAMbriefing.com helps you prepare. It does not replace the official briefing. Check the official sources before every flight.",
+        "longDescription": "Get VFR flight briefings from NOTAMbriefing.com inside ChatGPT. Ask about a route or place in plain language to see the airspaces, NOTAMs, temporary airspaces from AIP Supplements (AIP SUP) and aerodromes that apply. It covers 40+ European and surrounding countries, and growing.\n\nTry asking:\n- Can I fly from Lelystad to Texel tomorrow morning?\n- Is anything active over the Veluwe this afternoon?\n- Which NOTAMs apply at EHRD today?\n\nBriefings and airspace details also appear as a card next to the answer, with airspaces, NOTAMs and a UTC activation timeline when your licence includes it. Every airspace, NOTAM and aerodrome links to the NOTAMbriefing.com map.\n\nSign in with your EasyVFR account. Results follow the NOTAMbriefing licence on your account. If a question asks for data outside your licence, such as activation status or a later date, the answer says so.\n\nIf you build on the NOTAMbriefing API, the assistant can also create an API app on your account, always after you confirm. Otherwise, it only reads data. It cannot change your account, file a flight plan or give weather.\n\nPreview: it works and you can build on it. We're still adding features, and details may change.\n\nNOTAMbriefing.com helps you prepare. It does not replace the official briefing. Check the official sources before every flight.",
         "developerName": "PocketFMS",
         "category": "Travel",
         "capabilities": [
@@ -35,7 +35,7 @@
         ],
         "websiteURL": "https://notambriefing.com",
         "supportURL": "https://notambriefing.com/docs/ai-assistants",
-        "privacyPolicyURL": "https://easyvfr4.aero/privacy",
+        "privacyPolicyURL": "https://easyvfr4.aero/privacy-policy/",
         "termsOfServiceURL": "https://www.iubenda.com/terms-and-conditions/51119647",
         "defaultPrompt": [
           "What's going on in the air around Lelystad today?",
@@ -103,7 +103,7 @@
         "commerce_description": "The plugin sells nothing and processes no payments. Users sign in to their existing EasyVFR account."
       },
       "publication": {
-        "release_notes": "Briefings, airspace details and activation checks now also show as a card next to the answer: airspaces and NOTAMs, with activations on a UTC timeline when your licence includes them."
+        "release_notes": "Briefings, airspace details and activation checks now appear as a card next to the answer with airspaces, NOTAMs and a UTC activation timeline when your licence includes it."
       }
     }
   }

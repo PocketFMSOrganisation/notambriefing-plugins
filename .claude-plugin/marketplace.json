@@ -1,7 +1,7 @@
 {
   "name": "notambriefing",
   "metadata": {
-    "description": "NOTAMbriefing.com plugins for AI assistants, starting with VFR flight briefing: the MCP connector and the briefing skill."
+    "description": "NOTAMbriefing.com plugins for AI assistants. Includes the VFR flight briefing MCP connector and skill."
   },
   "owner": {
     "name": "PocketFMS",
